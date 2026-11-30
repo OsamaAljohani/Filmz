@@ -1,0 +1,22 @@
+<%- include('header'); %>
+
+<h1>Movies</h1>
+
+<div class="movies">
+<% for (var i = 0; i < data.length; i++) { %>
+<div class="card">
+<% if (data[i].poster) { %>
+<img src="<%= data[i].poster %>">
+<% } %>
+<h3><%= data[i].title %></h3>
+<p>Genre: <%= data[i].genre %></p>
+<p>Year: <%= data[i].year %></p>
+<p><%= data[i].description %></p>
+<% if (loggedin) { %>
+<p><a href="/updatemovie/<%= data[i].id %>">Edit</a> | <a href="/deletemovie/<%= data[i].id %>">Delete</a></p>
+<% } %>
+</div>
+<% } %>
+</div>
+
+<%- include('footer'); %>

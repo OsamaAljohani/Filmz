@@ -1,0 +1,36 @@
+<%- include('header'); %>
+
+<h1>Edit Movie</h1>
+
+<% if (msg) { %>
+<p><%= msg %></p>
+<% } %>
+
+<form action="/updatemovie/<%= data.id %>" method="POST">
+<label for="title">Title</label>
+<br>
+<input type="text" name="title" value="<%= data.title %>" required>
+<br><br>
+<label for="genre">Genre</label>
+<br>
+<input type="text" name="genre" value="<%= data.genre %>">
+<br><br>
+<label for="year">Year</label>
+<br>
+<input type="text" name="year" value="<%= data.year %>">
+<br><br>
+<label for="description">Description</label>
+<br>
+<input type="text" name="description" value="<%= data.description %>">
+<br><br>
+<label for="poster">Poster link</label>
+<br>
+<input type="text" name="poster" value="<%= data.poster %>">
+<br><br>
+<button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/movies">Back to movies</a>
+
+<%- include('footer'); %>

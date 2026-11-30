@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Filmz</title>
+<style>
+body { background-color: #141414; color: white; font-family: Arial, sans-serif; margin: 0; }
+.navbar { background-color: black; padding: 15px 30px; }
+.navbar a { color: white; text-decoration: none; margin-left: 20px; }
+.navbar .logo { color: #e50914; font-size: 30px; font-weight: bold; letter-spacing: 2px; margin-left: 0; }
+.content { padding: 30px; }
+.movies { display: flex; flex-wrap: wrap; gap: 20px; }
+.card { background-color: #222; width: 200px; padding: 10px; border-radius: 5px; }
+.card img { width: 100%; }
+.card h3 { margin: 10px 0 5px 0; }
+.card p { margin: 5px 0; color: #ccc; }
+.card a { color: #e50914; text-decoration: none; }
+.footer { text-align: center; padding: 20px; color: gray; }
+.content a { color: #e50914; text-decoration: none; }
+input { padding: 6px; width: 300px; }
+button { background-color: #e50914; color: white; border: none; padding: 8px 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<a class="logo" href="/movies">FILMZ</a>
+<a href="/movies">Movies</a>
+<a href="/addmovie">Add Movie</a>
+<% if (loggedin) { %>
+<a href="/logout">Logout</a>
+<% } else { %>
+<a href="/login">Login</a>
+<% } %>
+</div>
+
+<div class="content">
