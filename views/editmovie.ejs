@@ -3,7 +3,7 @@
 <h1>Edit Movie</h1>
 
 <% if (msg) { %>
-<p><%= msg %></p>
+<p class="error"><%= msg %></p>
 <% } %>
 
 <form action="/updatemovie/<%= data.id %>" method="POST">

@@ -1,4 +1,4 @@
-import connection from './db.js';
+import connection from '../config/database.js';
 import { DataTypes } from 'sequelize';
 
 const userSchema = {
@@ -23,6 +23,10 @@ const userSchema = {
   password: {
     type: DataTypes.TEXT,
     allowNull: false
+  },
+  role: {
+    type: DataTypes.TEXT,
+    defaultValue: 'user'
   }
 };
 

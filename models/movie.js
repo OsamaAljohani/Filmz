@@ -1,6 +1,5 @@
 import { DataTypes } from 'sequelize';
-import connection from './db.js';
-
+import connection from '../config/database.js';
 const movieSchema = {
 id: {
 type: DataTypes.INTEGER,

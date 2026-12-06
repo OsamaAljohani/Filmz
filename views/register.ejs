@@ -1,0 +1,28 @@
+<%- include('header'); %>
+
+<h1>Register</h1>
+
+<% if (msg) { %>
+<p class="error"><%= msg %></p>
+<% } %>
+
+<form action="/register" method="POST">
+<label for="firstName">First name</label>
+<input type="text" name="firstName" value="<%= data.firstName %>" required>
+<br><br>
+<label for="lastName">Last name</label>
+<input type="text" name="lastName" value="<%= data.lastName %>" required>
+<br><br>
+<label for="email">Email</label>
+<input type="text" name="email" value="<%= data.email %>" required>
+<br><br>
+<label for="password">Password</label>
+<input type="password" name="password" required>
+<br><br>
+<button type="submit">Register</button>
+</form>
+
+<br>
+<a href="/login">Already have an account? Login</a>
+
+<%- include('footer'); %>

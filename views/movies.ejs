@@ -2,17 +2,27 @@
 
 <h1>Movies</h1>
 
+<% if (lastmovie) { %>
+<p>Last movie you viewed: <a href="/movies/<%= lastmovieid %>"><%= lastmovie %></a> | <a href="/clearlast">Clear</a></p>
+<% } %>
+
+<form action="/movies" method="GET">
+<input type="text" name="year" placeholder="Filter by year">
+<button type="submit">Filter</button>
+<a href="/movies">Show all</a>
+</form>
+
 <div class="movies">
 <% for (var i = 0; i < data.length; i++) { %>
 <div class="card">
 <% if (data[i].poster) { %>
 <img src="<%= data[i].poster %>">
 <% } %>
-<h3><%= data[i].title %></h3>
+<h3><a href="/movies/<%= data[i].id %>"><%= data[i].title %></a></h3>
 <p>Genre: <%= data[i].genre %></p>
 <p>Year: <%= data[i].year %></p>
 <p><%= data[i].description %></p>
-<% if (loggedin) { %>
+<% if (role == 'admin') { %>
 <p><a href="/updatemovie/<%= data[i].id %>">Edit</a> | <a href="/deletemovie/<%= data[i].id %>">Delete</a></p>
 <% } %>
 </div>

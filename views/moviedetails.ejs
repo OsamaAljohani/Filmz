@@ -1,0 +1,46 @@
+<%- include('header'); %>
+
+<h1><%= data.title %></h1>
+<% if (data.poster) { %>
+<img src="<%= data.poster %>" width="200">
+<% } %>
+<p>Genre: <%= data.genre %></p>
+<p>Year: <%= data.year %></p>
+<p><%= data.description %></p>
+
+<h2>Reviews</h2>
+<% if (reviews.length == 0) { %>
+<p>No reviews yet.</p>
+<% } %>
+<% for (var i = 0; i < reviews.length; i++) { %>
+<div class="review">
+<p>Rating: <%= reviews[i].rating %></p>
+<p><%= reviews[i].comment %></p>
+</div>
+<% } %>
+
+<% if (loggedin) { %>
+<h3>Add a review</h3>
+<form action="/movies/<%= data.id %>/review" method="POST">
+<label for="rating">Rating</label>
+<select name="rating">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+<br><br>
+<label for="comment">Comment</label>
+<input type="text" name="comment" required>
+<br><br>
+<button type="submit">Add Review</button>
+</form>
+<% } else { %>
+<p><a href="/login">Login</a> to add a review.</p>
+<% } %>
+
+<br>
+<a href="/movies">Back to movies</a>
+
+<%- include('footer'); %>
