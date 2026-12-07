@@ -16,6 +16,11 @@ Filmz is a movie database and review website, inspired by IMDb and Letterboxd, b
 | 2 | Nawaf Allehaiby | 4405846 |
 | 3 | Feras Almogthawy | 4403617 |
 
+
+## Team contribution
+
+The three members built Filmz together, meeting in person and working on one computer, so all Git commits were made from Osama Aljohani's account. Each member's part is listed in the roles section above, and every member can explain any part of the project in the discussion. Nawaf Allehaiby and Feras Almogthawy are added as collaborators on this repository.
+
 ## About the project
 
 Filmz is a movie database where every movie has its own details page with a poster, genre, year and description. Registered users can add movies to the library and write reviews with a rating and a comment, so the information grows from the community, as on IMDb and Letterboxd. An admin keeps the library clean by editing and deleting movies from a dashboard. Visitors can browse and read everything without an account. The site uses a dark theme, a red FILMZ logo and a shared header and footer on every page.
